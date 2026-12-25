@@ -103,7 +103,7 @@ Pilih iPhone Anda di Xcode → atur **Signing & Capabilities** (Apple ID gratis 
 #### Opsi B — Full App 3 Halaman via Huawei Wear Engine SDK (Resmi)
 1. Daftar gratis di [Huawei Developer](https://developer.huawei.com/) dan ajukan layanan **Wear Engine** untuk iOS + Lite Wearable.
 2. Buka folder `watch-gt5/` di **DevEco Studio 5.1+**, isi signing config Anda, build `.hap` (`hvigorw assembleHap`), lalu install ke Watch GT 5 via **DevEco Assistant**.
-3. Unduh `iOS_WearEngineSDK_1.0.0.305.zip`, masukkan `WearEngineSDK.xcframework` ke target `GT5NavApp`, tambahkan `-DHAS_HUAWEI_WEAR_ENGINE` ke `SWIFT_ACTIVE_COMPILATION_CONDITIONS` di `project.yml`, dan isi App ID / Fingerprint di:
+3. Unduh `iOS_WearEngineSDK_1.0.0.305.zip`, masukkan `WearEngineSDK.xcframework` ke target `GT5NavApp`, tambahkan `HAS_HUAWEI_WEAR_ENGINE` (tanpa prefix `-D`) ke `SWIFT_ACTIVE_COMPILATION_CONDITIONS` di `project.yml`, dan isi App ID / Fingerprint di:
    - [`ios-companion/Shared/SharedConstants.swift`](ios-companion/Shared/SharedConstants.swift)
    - [`watch-gt5/entry/src/main/js/MainAbility/common/constants.js`](watch-gt5/entry/src/main/js/MainAbility/common/constants.js)
 

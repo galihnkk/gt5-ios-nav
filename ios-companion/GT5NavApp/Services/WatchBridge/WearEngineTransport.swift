@@ -9,7 +9,7 @@ import WearEngineSDK
 /// Setup:
 /// 1. Download `iOS_WearEngineSDK_1.0.0.305.zip` from Huawei Developer Docs.
 /// 2. Add `WearEngineSDK.xcframework` into Xcode Frameworks & Embed.
-/// 3. Add `-DHAS_HUAWEI_WEAR_ENGINE` to `SWIFT_ACTIVE_COMPILATION_CONDITIONS` in `project.yml`.
+/// 3. Add `HAS_HUAWEI_WEAR_ENGINE` (no `-D` prefix) to `SWIFT_ACTIVE_COMPILATION_CONDITIONS` in `project.yml`.
 /// 4. Fill `SharedConstants.huaweiAppId`, `huaweiSchemeSecret`, and `watchAppFingerprint`.
 public final class WearEngineTransport: WatchTransportProtocol {
     public let kind: WatchTransportKind = .wearEngine
