@@ -100,16 +100,21 @@ public final class WatchBridgeCoordinator: ObservableObject {
     }
 
     private func refreshStatus() {
+        let connected: Bool
+        let status: String
         switch activeKind {
         case .wearEngine:
-            isConnected = wearEngine.isConnected
-            statusText = wearEngine.statusMessage
+            connected = wearEngine.isConnected
+            status = wearEngine.statusMessage
         case .localBridge:
-            isConnected = localBridge.isConnected
-            statusText = localBridge.statusMessage
+            connected = localBridge.isConnected
+            status = localBridge.statusMessage
         case .notificationOnly:
-            isConnected = true
-            statusText = "Mode Notifikasi Huawei Health Aktif"
+            connected = true
+            status = "Mode Notifikasi Huawei Health Aktif"
         }
+        // Publish only real changes: this runs on every tick and would redraw the whole UI
+        if isConnected != connected { isConnected = connected }
+        if statusText != status { statusText = status }
     }
 }

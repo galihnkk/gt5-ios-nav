@@ -62,6 +62,12 @@ public final class AppState: NSObject, ObservableObject, CLLocationManagerDelega
 
     public override init() {
         super.init()
+        // Nested ObservableObjects do not refresh SwiftUI on their own; forward their changes.
+        store.objectWillChange
+            .merge(with: watchBridge.objectWillChange)
+            .sink { [weak self] _ in self?.objectWillChange.send() }
+            .store(in: &cancellables)
+
         locationManager.delegate = self
         locationManager.desiredAccuracy = kCLLocationAccuracyBestForNavigation
         locationManager.distanceFilter = 2
