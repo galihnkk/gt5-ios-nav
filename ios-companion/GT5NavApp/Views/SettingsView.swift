@@ -2,28 +2,29 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject var appState: AppState
+    @ObservedObject private var store = SavedPlacesStore.shared
     @State private var cacheStats: (count: Int, sizeMB: Double) = (0, 0)
 
     var body: some View {
         NavigationStack {
             Form {
                 Section("Tampilan & Suara") {
-                    Toggle("Tema AMOLED Gelap (HP & Jam)", isOn: $appState.store.darkMode)
+                    Toggle("Tema AMOLED Gelap (HP & Jam)", isOn: $store.darkMode)
                         .onChange(of: appState.store.darkMode) { _ in appState.applyTransportSettings() }
-                    Toggle("Bisukan Panduan Suara Indonesia", isOn: $appState.store.voiceMuted)
+                    Toggle("Bisukan Panduan Suara Indonesia", isOn: $store.voiceMuted)
                         .onChange(of: appState.store.voiceMuted) { _ in appState.applyTransportSettings() }
-                    Toggle("Notifikasi Belokan ke Huawei Health", isOn: $appState.store.healthNotifRelayEnabled)
+                    Toggle("Notifikasi Belokan ke Huawei Health", isOn: $store.healthNotifRelayEnabled)
                         .onChange(of: appState.store.healthNotifRelayEnabled) { _ in appState.applyTransportSettings() }
                 }
 
                 Section("Opsi Rute") {
-                    Toggle("Hindari Jalan Tol (Mobil/Bus)", isOn: $appState.store.avoidTolls)
-                    Toggle("Hindari Penyeberangan Feri", isOn: $appState.store.avoidFerries)
-                    Toggle("Hindari Jalan Raya Besar", isOn: $appState.store.avoidHighways)
+                    Toggle("Hindari Jalan Tol (Mobil/Bus)", isOn: $store.avoidTolls)
+                    Toggle("Hindari Penyeberangan Feri", isOn: $store.avoidFerries)
+                    Toggle("Hindari Jalan Raya Besar", isOn: $store.avoidHighways)
                 }
 
                 Section("Peringatan Batas Kecepatan") {
-                    Picker("Batas Kecepatan", selection: $appState.store.speedLimitSetting) {
+                    Picker("Batas Kecepatan", selection: $store.speedLimitSetting) {
                         Text("Otomatis (OSM / Kendaraan)").tag(-1)
                         Text("Nonaktif").tag(0)
                         ForEach([40, 50, 60, 70, 80, 100], id: \.self) { v in
