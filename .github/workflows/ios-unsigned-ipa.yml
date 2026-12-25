@@ -20,14 +20,18 @@ jobs:
       - name: Build unsigned Release archive
         working-directory: ios-companion
         run: |
-          xcodebuild \
-            -project GT5NavPro.xcodeproj \
+          -project GT5NavPro.xcodeproj \
             -scheme GT5NavApp \
             -configuration Release \
             -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
             -archivePath build/GT5NavPro.xcarchive \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
             CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
             archive
       - name: Package unsigned IPA
         working-directory: ios-companion
