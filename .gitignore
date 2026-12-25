@@ -1,0 +1,22 @@
+# HarmonyOS / DevEco Studio signing secrets (NEVER commit!)
+*.p12
+*.cer
+*.csr
+*.p7b
+*.jks
+*.keystore
+watch-gt5/.hvigor/
+watch-gt5/build/
+watch-gt5/entry/build/
+watch-gt5/oh_modules/
+watch-gt5/entry/oh_modules/
+
+# Xcode & iOS build artifacts
+ios-companion/*.xcodeproj/
+ios-companion/*.xcworkspace/
+ios-companion/build/
+ios-companion/DerivedData/
+ios-companion/Frameworks/WearEngineSDK.xcframework/
+*.ipa
+*.xcarchive
+.DS_Store

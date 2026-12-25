@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "GT5 Nav Pro Watch Entry Module",
+  "main": "",
+  "author": "GT5 Nav Pro Contributors",
+  "license": "MIT",
+  "dependencies": {}
+}

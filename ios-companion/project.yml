@@ -1,0 +1,58 @@
+name: GT5NavPro
+options:
+  bundleIdPrefix: id.gt5nav
+  deploymentTarget:
+    iOS: "16.2"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_BITCODE: false
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  GT5NavApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: GT5NavApp
+      - path: Shared
+    info:
+      path: GT5NavApp/Info.plist
+    entitlements:
+      path: GT5NavApp/GT5NavApp.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: id.gt5nav.ios
+        PRODUCT_NAME: "GT5 Nav Pro"
+        INFOPLIST_FILE: GT5NavApp/Info.plist
+        CODE_SIGN_ENTITLEMENTS: GT5NavApp/GT5NavApp.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Set to "-DHAS_HUAWEI_WEAR_ENGINE" after dropping WearEngineSDK.xcframework into Frameworks/
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited)"
+    dependencies:
+      - target: GT5NavWidgets
+        embed: true
+
+  GT5NavWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: GT5NavWidgets
+      - path: Shared
+    info:
+      path: GT5NavWidgets/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: id.gt5nav.ios.widgets
+        PRODUCT_NAME: "GT5NavWidgets"
+        INFOPLIST_FILE: GT5NavWidgets/Info.plist
+        SKIP_INSTALL: true
+    frameworks:
+      - sdk: SwiftUI.framework
+      - sdk: WidgetKit.framework
+      - sdk: ActivityKit.framework

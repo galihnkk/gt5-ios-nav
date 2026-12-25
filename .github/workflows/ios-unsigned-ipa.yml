@@ -1,0 +1,41 @@
+name: Build iOS Unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ios-companion/**'
+      - '.github/workflows/ios-unsigned-ipa.yml'
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: ios-companion
+        run: xcodegen generate
+      - name: Build unsigned Release archive
+        working-directory: ios-companion
+        run: |
+          xcodebuild \
+            -project GT5NavPro.xcodeproj \
+            -scheme GT5NavApp \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath build/GT5NavPro.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            archive
+      - name: Package unsigned IPA
+        working-directory: ios-companion
+        run: |
+          mkdir -p build/Payload
+          cp -r build/GT5NavPro.xcarchive/Products/Applications/*.app build/Payload/
+          cd build && zip -r GT5NavPro-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GT5NavPro-unsigned-ipa
+          path: ios-companion/build/GT5NavPro-unsigned.ipa

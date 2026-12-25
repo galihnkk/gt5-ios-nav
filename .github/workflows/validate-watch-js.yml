@@ -1,0 +1,24 @@
+name: Validate Watch GT 5 & Protocol
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Pillow
+        run: pip install pillow
+      - name: Validate project configs, icons & protocol parity
+        run: python3 tools/validate_project.py
+      - name: Run Watch GT 5 JS unit tests
+        run: node tools/test_watch_logic.js

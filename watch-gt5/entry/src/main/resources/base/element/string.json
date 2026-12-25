@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "GT5 Nav"
+    },
+    {
+      "name": "MainAbility_desc",
+      "value": "Turn-by-turn navigation for Watch GT 5"
+    },
+    {
+      "name": "MainAbility_label",
+      "value": "GT5 Nav"
+    }
+  ]
+}

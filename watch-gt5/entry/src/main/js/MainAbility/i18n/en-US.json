@@ -1,0 +1,28 @@
+{
+  "strings": {
+    "ready": "Ready",
+    "open_ios": "Open GT5 Nav on iPhone",
+    "connecting": "Connecting...",
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "follow_route": "Follow route",
+    "then_prefix": "Then:",
+    "arrive_prefix": "ETA",
+    "rerouting": "Rerouting...",
+    "rain_alert": "Rain",
+    "home": "Home",
+    "work": "Work",
+    "reroute": "Reroute",
+    "stop": "Stop",
+    "theme": "Theme",
+    "mute": "Voice",
+    "sos": "SOS",
+    "hr_label": "BPM",
+    "alt_label": "m",
+    "climb_label": "Gain",
+    "avg_label": "Avg",
+    "max_label": "Max",
+    "time_label": "Time",
+    "trip_label": "Trip"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "strings": {
+    "ready": "Siap",
+    "open_ios": "Buka GT5 Nav di iPhone",
+    "connecting": "Menghubungkan...",
+    "connected": "Terhubung",
+    "disconnected": "Terputus",
+    "follow_route": "Ikuti rute",
+    "then_prefix": "Lalu:",
+    "arrive_prefix": "Tiba",
+    "rerouting": "Menghitung ulang...",
+    "rain_alert": "Hujan",
+    "home": "Rumah",
+    "work": "Kantor",
+    "reroute": "Ulang",
+    "stop": "Stop",
+    "theme": "Tema",
+    "mute": "Suara",
+    "sos": "SOS",
+    "hr_label": "BPM",
+    "alt_label": "mdpl",
+    "climb_label": "Naik",
+    "avg_label": "Rata2",
+    "max_label": "Maks",
+    "time_label": "Durasi",
+    "trip_label": "Jarak"
+  }
+}

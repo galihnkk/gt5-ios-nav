@@ -1,0 +1,145 @@
+<div class="root {{darkMode ? 'theme-dark' : 'theme-light'}}" onswipe="onRootSwipe">
+  <swiper id="navSwiper" class="swiper" index="{{pageIndex}}" indicator="true" loop="false" onchange="onPageChange">
+
+    <!-- ==================== PAGE 1: LIVE MAP & BEZEL-FIT HUD ==================== -->
+    <stack class="page">
+      <!-- Fallback vector map canvas (hidden once real OSM PNG arrives) -->
+      <canvas ref="fallbackCanvas" class="full-canvas" if="{{!hasRealMap}}"></canvas>
+
+      <!-- Real OSM heading-up map PNG transferred via Wear Engine P2P -->
+      <image class="full-map" src="{{mapImageUri}}" if="{{hasRealMap}}"></image>
+
+      <!-- Curved top HUD header -->
+      <div class="top-hud {{overspeed ? 'hud-alert-bottom' : ''}}">
+        <div class="top-weather-row" if="{{weatherText !== ''}}">
+          <text class="weather-pill {{rainAlert ? 'weather-rain' : ''}}">{{weatherText}}</text>
+        </div>
+        <div class="top-main-row">
+          <canvas ref="arrowCanvas" class="arrow-sm"></canvas>
+          <div class="top-text-col">
+            <text class="dist-turn">{{distTurnText}}</text>
+            <text class="street-text">{{streetText}}</text>
+          </div>
+        </div>
+      </div>
+
+      <!-- Left floating speed limit road sign -->
+      <stack class="speed-sign-wrap" if="{{speedLimit > 0}}">
+        <canvas ref="speedSignCanvas" class="speed-sign-canvas"></canvas>
+        <text class="speed-sign-text {{overspeed ? 'speed-sign-text-alert' : ''}}">{{speedLimitText}}</text>
+      </stack>
+
+      <!-- Right floating zoom controls -->
+      <div class="zoom-col">
+        <div class="zoom-btn" onclick="onZoomIn">
+          <text class="zoom-btn-text">+</text>
+        </div>
+        <div class="zoom-btn" onclick="onZoomOut">
+          <text class="zoom-btn-text">-</text>
+        </div>
+      </div>
+
+      <!-- Curved bottom telemetry footer -->
+      <div class="bottom-hud {{overspeed ? 'hud-alert-top' : ''}}">
+        <div class="bottom-metrics-row">
+          <text class="metric-eta">{{etaText}}</text>
+          <text class="metric-dist">{{totalDistText}}</text>
+          <text class="metric-speed {{overspeed ? 'text-danger' : ''}}">{{speedText}}</text>
+        </div>
+        <text class="status-text">{{statusText}}</text>
+      </div>
+
+      <!-- Rerouting banner overlay -->
+      <div class="reroute-toast" if="{{rerouting}}">
+        <text class="reroute-text">Menghitung ulang...</text>
+      </div>
+    </stack>
+
+    <!-- ==================== PAGE 2: MANEUVER, COMPASS & ELEVATION ==================== -->
+    <div class="page page-padded">
+      <text class="p2-header">{{maneuverLabel}}</text>
+
+      <div class="p2-hero-row">
+        <canvas ref="arrowLgCanvas" class="arrow-lg"></canvas>
+        <div class="p2-hero-col">
+          <text class="p2-dist">{{distTurnText}}</text>
+          <text class="p2-street">{{streetText}}</text>
+          <text class="p2-lane" if="{{laneHint !== ''}}">{{laneHint}}</text>
+        </div>
+      </div>
+
+      <div class="p2-next-pill" if="{{nextTurnText !== ''}}">
+        <text class="p2-next-text">{{nextTurnText}}</text>
+      </div>
+
+      <div class="p2-sensor-row">
+        <stack class="compass-wrap">
+          <canvas ref="compassCanvas" class="compass-canvas"></canvas>
+          <text class="compass-label">{{compassText}}</text>
+        </stack>
+        <div class="p2-env-col">
+          <div class="env-item">
+            <text class="env-val">{{altitudeText}}</text>
+            <text class="env-lbl">mdpl • {{slopeText}}</text>
+          </div>
+          <div class="env-item">
+            <text class="env-val {{rainAlert ? 'text-rain' : ''}}">{{tempText}}</text>
+            <text class="env-lbl">{{rainProbText}}</text>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 3: TRIP COMPUTER & QUICK COMMANDS ==================== -->
+    <div class="page page-padded">
+      <text class="p3-title">TRIP &amp; KONTROL</text>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <text class="stat-val">{{tripDistText}}</text>
+          <text class="stat-lbl">Jarak</text>
+        </div>
+        <div class="stat-card">
+          <text class="stat-val">{{durationText}}</text>
+          <text class="stat-lbl">Durasi</text>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <text class="stat-val">{{avgSpeedText}}</text>
+          <text class="stat-lbl">Rata2 • Maks {{maxSpeedText}}</text>
+        </div>
+        <div class="stat-card">
+          <text class="stat-val {{heartRate > 0 ? 'text-hr' : ''}}">{{hrText}}</text>
+          <text class="stat-lbl">BPM • +{{climbText}}</text>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <div class="action-btn" onclick="onQuickHome">
+          <text class="action-text">Rumah</text>
+        </div>
+        <div class="action-btn" onclick="onQuickWork">
+          <text class="action-text">Kantor</text>
+        </div>
+        <div class="action-btn" onclick="onQuickReroute">
+          <text class="action-text">Ulang</text>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <div class="action-btn" onclick="onToggleTheme">
+          <text class="action-text">{{themeBtnText}}</text>
+        </div>
+        <div class="action-btn" onclick="onToggleMute">
+          <text class="action-text">{{muteBtnText}}</text>
+        </div>
+        <div class="action-btn action-btn-danger" onclick="onStopOrSos">
+          <text class="action-text">{{stopBtnText}}</text>
+        </div>
+      </div>
+    </div>
+
+  </swiper>
+</div>

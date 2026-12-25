@@ -1,0 +1,559 @@
+.root {
+  width: 466px;
+  height: 466px;
+  justify-content: center;
+  align-items: center;
+  background-color: #080d14;
+}
+
+.theme-dark {
+  background-color: #080d14;
+}
+
+.theme-light {
+  background-color: #e8eef5;
+}
+
+.swiper {
+  width: 466px;
+  height: 466px;
+  indicator-color: rgba(159, 179, 200, 0.35);
+  indicator-selected-color: #00e5ff;
+  indicator-size: 8px;
+  indicator-bottom: 10px;
+}
+
+.page {
+  width: 466px;
+  height: 466px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-padded {
+  padding-top: 34px;
+  padding-bottom: 34px;
+  padding-left: 36px;
+  padding-right: 36px;
+  justify-content: space-between;
+}
+
+.full-canvas {
+  width: 466px;
+  height: 466px;
+}
+
+.full-map {
+  width: 466px;
+  height: 466px;
+  object-fit: cover;
+}
+
+/* ==================== PAGE 1 HUD ==================== */
+.top-hud {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 466px;
+  height: 118px;
+  background-color: rgba(11, 18, 28, 0.90);
+  border-bottom-width: 3px;
+  border-bottom-color: #1e344d;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+}
+
+.theme-light .top-hud {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-bottom-color: #c5d2e0;
+}
+
+.hud-alert-bottom {
+  border-bottom-color: #ff3b30;
+}
+
+.top-weather-row {
+  width: 210px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.weather-pill {
+  font-size: 16px;
+  color: #9fb3c8;
+  text-align: center;
+}
+
+.weather-rain {
+  color: #4fc3f7;
+  font-weight: bold;
+}
+
+.top-main-row {
+  width: 292px;
+  height: 68px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow-sm {
+  width: 54px;
+  height: 54px;
+  margin-right: 10px;
+}
+
+.top-text-col {
+  width: 224px;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dist-turn {
+  font-size: 34px;
+  font-weight: bold;
+  color: #ffffff;
+  max-lines: 1;
+  text-overflow: ellipsis;
+}
+
+.theme-light .dist-turn {
+  color: #0b121c;
+}
+
+.street-text {
+  font-size: 20px;
+  color: #9fb3c8;
+  max-lines: 1;
+  text-overflow: ellipsis;
+}
+
+.theme-light .street-text {
+  color: #3e5266;
+}
+
+/* Speed Limit Road Sign (Left Floating) */
+.speed-sign-wrap {
+  position: absolute;
+  left: 16px;
+  top: 204px;
+  width: 58px;
+  height: 58px;
+  align-items: center;
+  justify-content: center;
+}
+
+.speed-sign-canvas {
+  width: 58px;
+  height: 58px;
+}
+
+.speed-sign-text {
+  font-size: 22px;
+  font-weight: bold;
+  color: #0b0f14;
+  text-align: center;
+  width: 58px;
+  height: 58px;
+}
+
+.speed-sign-text-alert {
+  color: #d50000;
+}
+
+/* Zoom Buttons (Right Floating) */
+.zoom-col {
+  position: absolute;
+  right: 16px;
+  top: 170px;
+  width: 54px;
+  height: 124px;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.zoom-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 27px;
+  background-color: rgba(11, 18, 28, 0.88);
+  border-width: 2px;
+  border-color: #1e344d;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-light .zoom-btn {
+  background-color: rgba(255, 255, 255, 0.90);
+  border-color: #b8c7d6;
+}
+
+.zoom-btn-text {
+  font-size: 30px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+}
+
+.theme-light .zoom-btn-text {
+  color: #0b121c;
+}
+
+/* Bottom Telemetry Footer */
+.bottom-hud {
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  width: 466px;
+  height: 108px;
+  background-color: rgba(11, 18, 28, 0.90);
+  border-top-width: 3px;
+  border-top-color: #1e344d;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 10px;
+}
+
+.theme-light .bottom-hud {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-top-color: #c5d2e0;
+}
+
+.hud-alert-top {
+  border-top-color: #ff3b30;
+}
+
+.bottom-metrics-row {
+  width: 320px;
+  height: 36px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metric-eta {
+  width: 104px;
+  font-size: 23px;
+  font-weight: bold;
+  color: #00e5ff;
+  text-align: center;
+  max-lines: 1;
+}
+
+.metric-dist {
+  width: 104px;
+  font-size: 23px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  max-lines: 1;
+}
+
+.theme-light .metric-dist {
+  color: #0b121c;
+}
+
+.metric-speed {
+  width: 104px;
+  font-size: 23px;
+  font-weight: bold;
+  color: #ffc107;
+  text-align: center;
+  max-lines: 1;
+}
+
+.text-danger {
+  color: #ff3b30;
+}
+
+.status-text {
+  width: 240px;
+  font-size: 17px;
+  color: #829ab1;
+  text-align: center;
+  margin-top: 4px;
+  max-lines: 1;
+  text-overflow: ellipsis;
+}
+
+.reroute-toast {
+  position: absolute;
+  top: 132px;
+  left: 118px;
+  width: 230px;
+  height: 36px;
+  border-radius: 18px;
+  background-color: #e65100;
+  align-items: center;
+  justify-content: center;
+}
+
+.reroute-text {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* ==================== PAGE 2: MANEUVER & COMPASS ==================== */
+.p2-header {
+  font-size: 20px;
+  font-weight: bold;
+  color: #00e5ff;
+  letter-spacing: 1px;
+  text-align: center;
+  max-lines: 1;
+}
+
+.p2-hero-row {
+  width: 370px;
+  height: 112px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow-lg {
+  width: 96px;
+  height: 96px;
+  margin-right: 16px;
+}
+
+.p2-hero-col {
+  width: 246px;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.p2-dist {
+  font-size: 40px;
+  font-weight: bold;
+  color: #ffffff;
+  max-lines: 1;
+}
+
+.theme-light .p2-dist {
+  color: #0b121c;
+}
+
+.p2-street {
+  font-size: 22px;
+  color: #9fb3c8;
+  max-lines: 2;
+  text-overflow: ellipsis;
+}
+
+.theme-light .p2-street {
+  color: #3e5266;
+}
+
+.p2-lane {
+  font-size: 17px;
+  color: #00ff88;
+  margin-top: 2px;
+  max-lines: 1;
+}
+
+.p2-next-pill {
+  width: 340px;
+  height: 38px;
+  border-radius: 19px;
+  background-color: #121e2e;
+  border-width: 1px;
+  border-color: #1e344d;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-light .p2-next-pill {
+  background-color: #dce5f0;
+  border-color: #b8c7d6;
+}
+
+.p2-next-text {
+  font-size: 18px;
+  color: #00ff88;
+  text-align: center;
+  max-lines: 1;
+  text-overflow: ellipsis;
+}
+
+.p2-sensor-row {
+  width: 350px;
+  height: 132px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.compass-wrap {
+  width: 122px;
+  height: 122px;
+  align-items: center;
+  justify-content: center;
+}
+
+.compass-canvas {
+  width: 122px;
+  height: 122px;
+}
+
+.compass-label {
+  font-size: 17px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+}
+
+.theme-light .compass-label {
+  color: #0b121c;
+}
+
+.p2-env-col {
+  width: 204px;
+  height: 118px;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.env-item {
+  width: 204px;
+  height: 54px;
+  border-radius: 14px;
+  background-color: #121e2e;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.theme-light .env-item {
+  background-color: #ffffff;
+}
+
+.env-val {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffffff;
+  max-lines: 1;
+}
+
+.theme-light .env-val {
+  color: #0b121c;
+}
+
+.env-lbl {
+  font-size: 15px;
+  color: #829ab1;
+  max-lines: 1;
+}
+
+.text-rain {
+  color: #4fc3f7;
+}
+
+/* ==================== PAGE 3: TRIP & CONTROLS ==================== */
+.p3-title {
+  font-size: 19px;
+  font-weight: bold;
+  color: #00e5ff;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.stat-grid {
+  width: 360px;
+  height: 78px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-card {
+  width: 174px;
+  height: 74px;
+  border-radius: 16px;
+  background-color: #121e2e;
+  border-width: 1px;
+  border-color: #1e344d;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-light .stat-card {
+  background-color: #ffffff;
+  border-color: #c5d2e0;
+}
+
+.stat-val {
+  font-size: 25px;
+  font-weight: bold;
+  color: #ffffff;
+  max-lines: 1;
+}
+
+.theme-light .stat-val {
+  color: #0b121c;
+}
+
+.stat-lbl {
+  font-size: 15px;
+  color: #829ab1;
+  margin-top: 2px;
+  max-lines: 1;
+}
+
+.text-hr {
+  color: #ff5252;
+}
+
+.action-row {
+  width: 336px;
+  height: 54px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.action-btn {
+  width: 104px;
+  height: 48px;
+  border-radius: 24px;
+  background-color: #1a2d44;
+  border-width: 1px;
+  border-color: #2b4566;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-light .action-btn {
+  background-color: #dce5f0;
+  border-color: #b8c7d6;
+}
+
+.action-btn-danger {
+  background-color: #b71c1c;
+  border-color: #ff5252;
+}
+
+.action-text {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  max-lines: 1;
+}
+
+.theme-light .action-text {
+  color: #0b121c;
+}
+
+.action-btn-danger .action-text {
+  color: #ffffff;
+}
