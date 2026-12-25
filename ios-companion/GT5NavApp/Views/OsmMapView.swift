@@ -47,7 +47,8 @@ struct OsmMapView: UIViewRepresentable {
             guard coords.count >= 2 else { continue }
             let poly = MKPolyline(coordinates: coords, count: coords.count)
             poly.title = idx == appState.selectedRouteIndex ? "primary" : "alt"
-            map.addOverlay(poly, level: .aboveRoads)
+            // Same level as the opaque OSM tiles, otherwise the route is hidden beneath them
+            map.addOverlay(poly, level: .aboveLabels)
         }
 
         for (i, wp) in appState.waypoints.enumerated() {

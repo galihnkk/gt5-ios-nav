@@ -21,10 +21,8 @@ targets:
     sources:
       - path: GT5NavApp
       - path: Shared
-    info:
-      path: GT5NavApp/Info.plist
-    entitlements:
-      path: GT5NavApp/GT5NavApp.entitlements
+      # ActivityAttributes must be compiled into both the app and the widget extension
+      - path: GT5NavWidgets/GT5NavAttributes.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: id.gt5nav.ios
@@ -32,7 +30,7 @@ targets:
         INFOPLIST_FILE: GT5NavApp/Info.plist
         CODE_SIGN_ENTITLEMENTS: GT5NavApp/GT5NavApp.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        # Set to "-DHAS_HUAWEI_WEAR_ENGINE" after dropping WearEngineSDK.xcframework into Frameworks/
+        # Set to "$(inherited) HAS_HUAWEI_WEAR_ENGINE" (no -D prefix) after dropping WearEngineSDK.xcframework into Frameworks/
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited)"
     dependencies:
       - target: GT5NavWidgets
@@ -44,8 +42,6 @@ targets:
     sources:
       - path: GT5NavWidgets
       - path: Shared
-    info:
-      path: GT5NavWidgets/Info.plist
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: id.gt5nav.ios.widgets
