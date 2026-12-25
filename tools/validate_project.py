@@ -3,9 +3,9 @@
 import json
 import os
 import re
+import struct
 import sys
 import xml.etree.ElementTree as ET
-from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 errors = []
@@ -17,6 +17,14 @@ def check(cond, msg):
         print(f"[FAIL] {msg}")
     else:
         print(f"[ OK ] {msg}")
+
+
+def png_size(path):
+    with open(path, "rb") as f:
+        head = f.read(24)
+    if head[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    return struct.unpack(">II", head[16:24])
 
 
 def parse_json5_lite(path):
@@ -55,10 +63,10 @@ json.load(open(os.path.join(ROOT, "watch-gt5/entry/src/main/js/MainAbility/i18n/
 print("[ OK ] i18n JSON files valid")
 
 # 3. Icons dimensions
-watch_icon = Image.open(os.path.join(ROOT, "watch-gt5/entry/src/main/resources/base/media/icon.png"))
-check(watch_icon.size == (114, 114), f"Watch GT 5 icon.png is 114x114 (got {watch_icon.size})")
-ios_icon = Image.open(os.path.join(ROOT, "ios-companion/GT5NavApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png"))
-check(ios_icon.size == (1024, 1024), f"iOS AppIcon.png is 1024x1024 (got {ios_icon.size})")
+watch_icon = png_size(os.path.join(ROOT, "watch-gt5/entry/src/main/resources/base/media/icon.png"))
+check(watch_icon == (114, 114), f"Watch GT 5 icon.png is 114x114 (got {watch_icon})")
+ios_icon = png_size(os.path.join(ROOT, "ios-companion/GT5NavApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png"))
+check(ios_icon == (1024, 1024), f"iOS AppIcon.png is 1024x1024 (got {ios_icon})")
 
 # 4. Watch JS files avoid JerryScript-unsafe syntax (optional chaining / nullish coalescing)
 js_dir = os.path.join(ROOT, "watch-gt5/entry/src/main/js/MainAbility")
