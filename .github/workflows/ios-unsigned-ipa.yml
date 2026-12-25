@@ -29,6 +29,7 @@ jobs:
             -archivePath build/GT5NavPro.xcarchive \
             -skipPackagePluginValidation \
             -skipMacroValidation \
+            -quiet \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
