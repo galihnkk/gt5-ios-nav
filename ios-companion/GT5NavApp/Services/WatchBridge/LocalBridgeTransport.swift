@@ -81,7 +81,7 @@ public final class LocalBridgeTransport: WatchTransportProtocol {
 
     private func handle(_ conn: NWConnection) {
         conn.start(queue: queue)
-        conn.receive(minimumIncompleteLength: 1, maximumLength: 65536) { [weak self] data, _, _, _ in
+        receiveRequest(conn, buffer: Data()) { [weak self] data in
             guard let self = self, let data = data, let raw = String(data: data, encoding: .utf8) else {
                 conn.cancel()
                 return
@@ -146,6 +146,33 @@ public final class LocalBridgeTransport: WatchTransportProtocol {
         }
     }
 
+    /// Accumulates TCP chunks until the headers and the full Content-Length body have arrived.
+    private func receiveRequest(_ conn: NWConnection, buffer: Data, completion: @escaping (Data?) -> Void) {
+        conn.receive(minimumIncompleteLength: 1, maximumLength: 65536) { [weak self] chunk, _, isComplete, error in
+            guard let self = self else {
+                conn.cancel()
+                return
+            }
+            let received = buffer + (chunk ?? Data())
+            if Self.isRequestComplete(received) {
+                completion(received)
+            } else if isComplete || error != nil || received.count > 65536 {
+                completion(nil)
+            } else {
+                self.receiveRequest(conn, buffer: received, completion: completion)
+            }
+        }
+    }
+
+    private static func isRequestComplete(_ data: Data) -> Bool {
+        guard let headerEnd = data.range(of: Data("\r\n\r\n".utf8)) else { return false }
+        let headers = String(decoding: data[..<headerEnd.lowerBound], as: UTF8.self).lowercased()
+        let contentLength = headers.components(separatedBy: "\r\n")
+            .first { $0.hasPrefix("content-length:") }
+            .flatMap { Int($0.dropFirst("content-length:".count).trimmingCharacters(in: .whitespaces)) } ?? 0
+        return data.count - headerEnd.upperBound >= contentLength
+    }
+
     private func sendResponse(conn: NWConnection, status: String, contentType: String, body: Data) {
         let header = """
         HTTP/1.1 \(status)\r
@@ -157,6 +184,7 @@ public final class LocalBridgeTransport: WatchTransportProtocol {
         Content-Length: \(body.count)\r
         Connection: close\r
         \r
+
         """
         var packet = Data(header.utf8)
         packet.append(body)
