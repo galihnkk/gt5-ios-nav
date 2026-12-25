@@ -20,7 +20,8 @@ jobs:
       - name: Build unsigned Release archive
         working-directory: ios-companion
         run: |
-          -project GT5NavPro.xcodeproj \
+          xcodebuild \
+            -project GT5NavPro.xcodeproj \
             -scheme GT5NavApp \
             -configuration Release \
             -sdk iphoneos \
